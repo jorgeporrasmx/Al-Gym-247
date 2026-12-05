@@ -64,5 +64,5 @@ test('website endpoint preserves the opaque reference contract and no-store resp
 
 test('Maps tagging is retained for downstream separation from Google organic', () => {
   const maps = resolveAttribution('https://www.algym247.com/?utm_source=gmb&utm_medium=referral')
-  assert.equal(maps.source, 'Google'); assert.equal(maps.parameters.utm_source, 'gmb')
+  assert.equal(maps.source, 'Maps'); assert.equal(maps.parameters.utm_source, 'gmb')
 })

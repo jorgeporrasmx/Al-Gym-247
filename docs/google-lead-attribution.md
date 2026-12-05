@@ -10,6 +10,28 @@ it never inherits the previous campaign's click ID. Unknown/direct traffic stays
 unknown. Google search referrers from google.com and google.com.mx are recognized.
 Arbitrary URL parameters are excluded from the stored landing URL.
 
+## Explicit Google source labels — 5 Dec 2026
+
+The existing Azcapotzalco WorkForm also accepts the existing `Maps` and
+`Google orgánico` labels. Explicit Maps UTM values (`google_maps`, `gmb`,
+`google_business_profile`, or Google with a Maps medium) now prefill `Maps`;
+`google`/`organic` prefills `Google orgánico`. Google click IDs and paid medium
+still take priority and retain `Google Ads`. No other board or form is added.
+
+A recognisable Maps referrer (`maps.google.com` or `/maps` on an accepted Google
+host) is kept separate from generic Google referrals. A browser may expose only
+the referrer's origin or no referrer: this cannot reliably identify Maps. The
+Azcapotzalco business profile therefore still needs its tagged location URL;
+an untagged home-page link is not proof of a Maps acquisition. Missing evidence
+must not be retrospectively promoted to Google Ads or Maps.
+
+The public WorkForm was inspected with both source values selected, without
+entering personal data or submitting. This proves valid prefill labels, not
+receipt of a new real lead. The existing WhatsApp opaque-reference route,
+credentials, click IDs, campaign parameters, session expiry and idempotency
+remain unchanged. Validation includes the attribution tests, WhatsApp contract,
+TypeScript and production build.
+
 The existing WorkForm token is `34bf2aeca8d71c4b8b5ce4fb4111c244`.
 Its existing source question now accepts `acquisition_source` as a prefill. It stays
 visible/editable; tracking fields provide separate evidence from that answer.
