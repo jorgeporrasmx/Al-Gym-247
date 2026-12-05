@@ -9,7 +9,7 @@ const TRACKING_KEYS = [
 export type LeadAttribution = {
   capturedAt: number
   landingPage: string
-  source?: 'Google Ads' | 'Google'
+  source?: 'Google Ads' | 'Google' | 'Google orgánico' | 'Maps'
   parameters: Record<string, string>
 }
 
@@ -35,14 +35,22 @@ export function resolveAttribution(
   if (parameters.gclid || parameters.gbraid || parameters.wbraid ||
       (source === 'google' && /^(cpc|ppc|paid|paidsearch|paid_search)$/.test(medium || ''))) {
     acquisition = 'Google Ads'
-  } else if (source === 'google' || /^(google_maps|maps|gmb|google_business_profile)$/.test(source || '') ||
-      (source === 'google' && /^(maps|gmb)$/.test(medium || ''))) acquisition = 'Google'
+  } else if (/^(google_maps|maps|gmb|google_business_profile)$/.test(source || '') ||
+      (source === 'google' && /^(maps|gmb)$/.test(medium || ''))) acquisition = 'Maps'
+  else if (source === 'google' && medium === 'organic') acquisition = 'Google orgánico'
+  else if (source === 'google') acquisition = 'Google'
 
   // A missing referrer is unknown/direct traffic, not evidence of a Google visit.
   if (!Object.keys(parameters).length && referrer) {
     try {
-      const host = new URL(referrer).hostname.toLowerCase()
-      if (/^(www\.)?google\.(com|com\.mx)$/.test(host)) {
+      const referral = new URL(referrer)
+      const host = referral.hostname.toLowerCase()
+      if (/^maps\.google\.(com|com\.mx)$/.test(host) ||
+          (/^(www\.)?google\.(com|com\.mx)$/.test(host) && /^\/maps(?:\/|$)/.test(referral.pathname))) {
+        acquisition = 'Maps'
+        parameters.utm_source = 'google_maps'
+        parameters.utm_medium = 'organic'
+      } else if (/^(www\.)?google\.(com|com\.mx)$/.test(host)) {
         acquisition = 'Google'
         parameters.utm_source = 'google'
         parameters.utm_medium = 'organic'
