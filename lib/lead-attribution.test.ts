@@ -21,6 +21,7 @@ for (const id of ['gbraid', 'wbraid']) {
 }
 assert.equal(resolveAttribution('https://www.algym247.com/?utm_source=google&utm_medium=cpc').source, 'Google Ads')
 assert.equal(resolveAttribution('https://www.algym247.com/', 'https://www.google.com.mx/search?q=gym').source, 'Google')
+assert.equal(resolveAttribution('https://www.algym247.com/', 'https://www.google.com/').parameters.utm_medium, undefined)
 assert.equal(resolveAttribution('https://www.algym247.com/', 'https://www.google.com.evil.test/').source, undefined)
 assert.equal(resolveAttribution('https://www.algym247.com/').source, undefined)
 const replaced = resolveAttribution('https://www.algym247.com/?utm_source=google&utm_medium=organic', '', ads, 3000)
