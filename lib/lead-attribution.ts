@@ -21,6 +21,18 @@ export function resolveAttribution(
   now = Date.now(),
 ): LeadAttribution {
   const url = new URL(href)
+  // Carry the original landing across the first-party form, including when
+  // opening a new tab or continuing from the form to WhatsApp.
+  if (url.pathname === '/informes/azcapotzalco' && url.searchParams.has('landing_page')) {
+    try {
+      const original = new URL(url.searchParams.get('landing_page') || '')
+      if (original.protocol === 'https:' && ['www.algym247.com', 'algym247.com'].includes(original.hostname) &&
+          !original.username && !original.password && original.pathname !== url.pathname &&
+          !/^\/ubicaciones\/(?!azcapotzalco(?:\/|$))/.test(original.pathname)) {
+        return resolveAttribution(original.toString(), referrer, previous, now)
+      }
+    } catch { /* A malformed landing never changes the actual visit. */ }
+  }
   const parameters: Record<string, string> = {}
   for (const key of TRACKING_KEYS) {
     const value = url.searchParams.get(key)?.trim()
@@ -53,7 +65,6 @@ export function resolveAttribution(
       } else if (/^(www\.)?google\.(com|com\.mx)$/.test(host)) {
         acquisition = 'Google'
         parameters.utm_source = 'google'
-        parameters.utm_medium = 'organic'
       }
     } catch { /* Ignore malformed referrers. */ }
   }

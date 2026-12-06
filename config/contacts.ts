@@ -1,5 +1,6 @@
 import { buildInterestFormURL, captureBrowserAttribution } from '@/lib/lead-attribution'
 import { directWhatsAppURL } from '@/lib/whatsapp-attribution'
+import { informationFormURL } from '@/lib/information-request'
 
 /**
  * Configuración centralizada de contactos de Algym247
@@ -47,8 +48,11 @@ export const CONTACTS = {
 
 // Helpers para generar URLs
 // Called by click handlers, preserving the original visit across internal navigation.
-export const getInterestFormURL = () =>
-  buildInterestFormURL(CONTACTS.forms.interest, captureBrowserAttribution())
+export const getInterestFormURL = () => {
+  const attribution = captureBrowserAttribution()
+  return typeof window === 'undefined' ? buildInterestFormURL(CONTACTS.forms.interest, attribution)
+    : informationFormURL(window.location.href, CONTACTS.forms.interest, attribution)
+}
 
 export const getWhatsAppURL = (message?: string, language: 'es' | 'en' = 'es') => {
   const msg = message || CONTACTS.whatsapp.defaultMessage[language]
